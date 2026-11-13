@@ -21,8 +21,9 @@ class ResponseViewModel: ViewModel() {
         reloadShows()
     }
 
-    fun reloadShows(){
+    fun reloadShows(onComplete:()-> Unit={}){
         responseState= responseState.copy(
+            response = null,
             error = null
         )
         viewModelScope.launch {
@@ -39,6 +40,8 @@ class ResponseViewModel: ViewModel() {
                     response = null,
                     error = "Невдалося завантажити серіали спробуйте пізніше"
                 )
+            }finally {
+                onComplete()
             }
         }
     }

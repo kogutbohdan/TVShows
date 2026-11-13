@@ -1,5 +1,6 @@
 package com.example.myapplication.my_composable
 
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.layout.Column
@@ -16,8 +17,12 @@ import com.example.myapplication.my_packets.Show
 import com.example.myapplication.view_models.CardsViewModel
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import com.example.myapplication.view_models.ResponseViewModel
-
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 @Composable
 fun Cards(
 	modifier: Modifier = Modifier,
@@ -25,6 +30,9 @@ fun Cards(
 	responseVM: ResponseViewModel = viewModel(),
 	navControler: NavHostController
 ){
+	var isRefreshing by remember {
+		mutableStateOf(false)
+	}
 
 	LaunchedEffect(responseVM.responseState.response, vm.cardsState.filter){
 		if(vm.cardsState.filter!="All"){
@@ -40,31 +48,44 @@ fun Cards(
 
 	Column(modifier=modifier){
 		Filters(vm=vm)
-		LazyColumn(horizontalAlignment=Alignment.CenterHorizontally,
-			verticalArrangement=Arrangement.spacedBy(16.dp),
-			modifier=Modifier.fillMaxWidth()){
-			val shows=vm.cardsState.shows?:emptyList()
-			if(vm.cardsState.shows!=null){
-				items(items=shows,
-					   key={show->show.id}){ show->
-					Card(show,onClick={
-						navControler.navigate("show/${show.id}")
-					})
-				}
-			}else if (vm.cardsState.shows?.isEmpty() == true){
-				item{
-					MassageAboutError("Серялів немає",responseVM)
-				}
-			}else if(responseVM.responseState.error!=null){
-				item{
-					MassageAboutError(responseVM.responseState.error!!,responseVM)
-				}
-			}else{
-				item{
-					Text("Почекайте...")
-				}
+		PullToRefreshBox(
+			isRefreshing=isRefreshing,
+			onRefresh = {
+				isRefreshing=true
+				vm.setCardsState(
+					isShowsNull = true
+				)
+				responseVM.reloadShows(onComplete = {
+					isRefreshing=false
+				})
 			}
-			//Card(Show(1,"","English","Move",Rating(28.0),arrayOf("1","2","3"),"running","2026"))
+		) {
+			LazyColumn(horizontalAlignment=Alignment.CenterHorizontally,
+				verticalArrangement=Arrangement.spacedBy(16.dp),
+				modifier=Modifier.fillMaxWidth()){
+				val shows=vm.cardsState.shows?:emptyList()
+				if(vm.cardsState.shows!=null && isRefreshing==false){
+					items(items=shows,
+						key={show->show.id}){ show->
+						Card(show,onClick={
+							navControler.navigate("show/${show.id}")
+						})
+					}
+				}else if (vm.cardsState.shows?.isEmpty() == true){
+					item{
+						MassageAboutError("Серялів немає",responseVM)
+					}
+				}else if(responseVM.responseState.error!=null){
+					item{
+						MassageAboutError(responseVM.responseState.error!!,responseVM)
+					}
+				}else{
+					item{
+						Text("Почекайте...")
+					}
+				}
+				//Card(Show(1,"","English","Move",Rating(28.0),arrayOf("1","2","3"),"running","2026"))
+			}
 		}
 	}
 }
