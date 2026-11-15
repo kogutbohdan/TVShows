@@ -17,7 +17,9 @@ import com.example.myapplication.my_packets.Show
 import com.example.myapplication.view_models.CardsViewModel
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.TextField
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.collectAsState
 import com.example.myapplication.view_models.ResponseViewModel
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,8 +48,20 @@ fun Cards(
 		}
 	}
 
-	Column(modifier=modifier){
+	val search by responseVM.searchState.collectAsState()
+
+	Column(modifier=modifier,horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(16.dp)){
 		Filters(vm=vm)
+		if(vm.cardsState.search){
+			TextField(value=search,
+				onValueChange = {
+					responseVM.setSearch(it)
+					vm.setCardsState(
+						isShowsNull = true
+					)
+					//responseVM.reloadShows()
+				})
+		}
 		PullToRefreshBox(
 			isRefreshing=isRefreshing,
 			onRefresh = {
@@ -64,7 +78,7 @@ fun Cards(
 				verticalArrangement=Arrangement.spacedBy(16.dp),
 				modifier=Modifier.fillMaxWidth()){
 				val shows=vm.cardsState.shows?:emptyList()
-				if(vm.cardsState.shows!=null && isRefreshing==false){
+				if(vm.cardsState.shows!=null && isRefreshing==false && vm.cardsState.shows?.isEmpty() != true){
 					items(items=shows,
 						key={show->show.id}){ show->
 						Card(show,onClick={

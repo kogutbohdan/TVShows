@@ -19,6 +19,7 @@ fun MassageAboutError(error: String,responseVM: ResponseViewModel){
         Text(error, modifier = topPadding)
         Button(onClick = {
             responseVM.reloadShows()
+            responseVM.setSearch("")
         },modifier=topPadding) {
             Text("Спробуйте щераз")
         }

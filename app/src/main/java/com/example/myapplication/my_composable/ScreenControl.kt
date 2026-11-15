@@ -10,12 +10,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.myapplication.view_models.CardsViewModel
 import com.example.myapplication.view_models.ResponseViewModel
 import com.example.myapplication.view_models.SettingsViewModel
 
 
 @Composable
-fun ScreenControl(modifier: Modifier = Modifier, responseVM: ResponseViewModel=viewModel(), vm: SettingsViewModel= viewModel()){
+fun ScreenControl(modifier: Modifier = Modifier, cardsVM: CardsViewModel=viewModel(), responseVM: ResponseViewModel=viewModel(), vm: SettingsViewModel= viewModel()){
 
     LaunchedEffect(vm.sortingType,responseVM.responseState.response) {responseVM.resort(vm.sortingType)}
 
@@ -25,8 +26,8 @@ fun ScreenControl(modifier: Modifier = Modifier, responseVM: ResponseViewModel=v
     NavHost(navController = navController, startDestination = "cards",modifier= Modifier.fillMaxHeight()){
         composable(route = "cards") {
             WrapperComposable({
-                Cards(modifier = Modifier.padding(it), responseVM = responseVM, navControler = navController)
-            },navController=navController)
+                Cards(modifier = Modifier.padding(it), responseVM = responseVM, vm=cardsVM, navControler = navController)
+            },navController=navController, cardsVM = cardsVM)
         }
         composable(route="settings") {
             WrapperComposable(children = {

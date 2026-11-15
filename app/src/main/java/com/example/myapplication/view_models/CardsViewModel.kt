@@ -10,10 +10,11 @@ class CardsViewModel : ViewModel() {
     var cardsState by  mutableStateOf(CardsState())
         private set
 
-    fun setCardsState(shows : List<Show>?=null, filter:String?=null,isShowsNull: Boolean=false){
+    fun setCardsState(shows : List<Show>?=null, filter:String?=null, search:Boolean?=null,isShowsNull: Boolean=false){
         cardsState = cardsState.copy(
             shows = shows ?: if(isShowsNull) shows else cardsState.shows,
             filter = filter ?: cardsState.filter,
+            search=search ?: cardsState.search
         )
     }
 }

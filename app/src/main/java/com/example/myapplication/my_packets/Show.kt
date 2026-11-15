@@ -23,8 +23,8 @@ data class Show(
 	val genres:List<String>,
 	val status:String,
 	val premiered:String,
-	val image:Image,
-	val summary: String
+	val image:Image?,
+	val summary: String?
 )
 
 @Serializable

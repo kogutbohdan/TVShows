@@ -1,5 +1,6 @@
 package com.example.myapplication.my_composable
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,13 +22,21 @@ import com.example.myapplication.my_packets.Show
 
 @Composable
 fun CardsContent(show: Show, modifier: Modifier= Modifier.padding(top=20.dp)){
-    AsyncImage(model=show.image.original,
-        contentDescription="Зображення серіалу",
-        error = painterResource(R.drawable.error),
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(2f/3f)
-    )
+    if(show.image!=null){
+        AsyncImage(model=show.image?.original,
+            contentDescription="Зображення серіалу",
+            error = painterResource(R.drawable.error),
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(2f/3f)
+        )
+    }else{
+        Image(painter = painterResource(R.drawable.error),
+            contentDescription = "Placeholder",
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(2f/3f))
+    }
 
     Text(show.name, modifier=modifier,fontSize=30.sp,fontWeight=FontWeight.Bold)
 

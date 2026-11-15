@@ -15,7 +15,7 @@ import com.example.myapplication.my_packets.Show
 @Composable
 fun TVShow(modifier:Modifier,show: Show){
 
-    val summary = HtmlCompat.fromHtml(show.summary, HtmlCompat.FROM_HTML_MODE_LEGACY).toString()
+    val summary = HtmlCompat.fromHtml(show.summary ?: "", HtmlCompat.FROM_HTML_MODE_LEGACY).toString()
 
     val scrollState= rememberScrollState()
     Column(modifier = modifier.fillMaxSize().verticalScroll(scrollState)) {
