@@ -15,6 +15,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -48,16 +50,7 @@ fun WrapperComposable(children: @Composable (innerPadding: PaddingValues)->Unit,
                 }
             } ,
             actions = {
-                if(!home){
-                    IconButton(onClick={
-                        navController.navigate("cards")
-                    }) {
-                        Icon(
-                            imageVector = Icons.Default.Home,
-                            contentDescription = "Головна"
-                        )
-                    }
-                }else{
+                if(home){
                     IconButton(onClick = {
                         cardsVM.setCardsState(search = !cardsVM.cardsState.search)
                     }) {
@@ -67,15 +60,7 @@ fun WrapperComposable(children: @Composable (innerPadding: PaddingValues)->Unit,
                         )
                     }
                 }
-                IconButton(onClick = {
-                    navController.navigate("settings")
-                }) {
-                    Icon(
-                        imageVector = Icons.Default.Settings,
-                        contentDescription = "Налаштування"
-                    )
-                }
             }
         )
-    }) { innerPadding -> children(innerPadding)}
+    }, bottomBar = { BottomBar(navController) }) { innerPadding -> children(innerPadding)}
 }

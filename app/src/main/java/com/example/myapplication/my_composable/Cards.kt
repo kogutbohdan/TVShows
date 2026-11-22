@@ -25,19 +25,24 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.example.myapplication.view_models.SelectedViewModel
+
 @Composable
 fun Cards(
 	modifier: Modifier = Modifier,
 	vm: CardsViewModel = viewModel(),
 	responseVM: ResponseViewModel = viewModel(),
-	navControler: NavHostController
+	selectedVM: SelectedViewModel= viewModel(),
+	navControler: NavHostController,
+	actionWithShow:(shows:List<Show>)-> List<Show> ={shows->shows}
 ){
 	var isRefreshing by remember {
 		mutableStateOf(false)
 	}
 
 	LaunchedEffect(responseVM.responseState.response, vm.cardsState.filter){
-		if(vm.cardsState.filter!="All"){
+		Log.d("TVShow",(vm.cardsState.filter=="Favorites").toString())
+		if(vm.cardsState.filter!="All" && vm.cardsState.filter!="Favorites"){
 			vm.setCardsState(
                 shows = responseVM.responseState.response?.filter {
                     vm.cardsState.filter in it.genres
@@ -59,7 +64,6 @@ fun Cards(
 					vm.setCardsState(
 						isShowsNull = true
 					)
-					//responseVM.reloadShows()
 				})
 		}
 		PullToRefreshBox(
@@ -77,13 +81,17 @@ fun Cards(
 			LazyColumn(horizontalAlignment=Alignment.CenterHorizontally,
 				verticalArrangement=Arrangement.spacedBy(16.dp),
 				modifier=Modifier.fillMaxWidth()){
-				val shows=vm.cardsState.shows?:emptyList()
-				if(vm.cardsState.shows!=null && isRefreshing==false && vm.cardsState.shows?.isEmpty() != true){
+				val shows=actionWithShow(vm.cardsState.shows?:emptyList())
+				if(vm.cardsState.shows!=null && isRefreshing==false && vm.cardsState.shows?.isEmpty() != true && shows.isEmpty()!=true){
 					items(items=shows,
 						key={show->show.id}){ show->
 						Card(show,onClick={
 							navControler.navigate("show/${show.id}")
-						})
+						}, selectedVM = selectedVM)
+					}
+				}else if(vm.cardsState.shows!=null && isRefreshing==false && vm.cardsState.shows?.isEmpty() != true && shows.isEmpty()==true){
+					item {
+						MassageAboutError("Обраних серялів немає")
 					}
 				}else if (vm.cardsState.shows?.isEmpty() == true){
 					item{

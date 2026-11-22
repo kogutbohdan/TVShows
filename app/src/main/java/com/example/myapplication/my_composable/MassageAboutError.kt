@@ -12,16 +12,18 @@ import androidx.compose.foundation.layout.padding
 
 
 @Composable
-fun MassageAboutError(error: String,responseVM: ResponseViewModel){
+fun MassageAboutError(error: String,responseVM: ResponseViewModel?=null){
     val topPadding= Modifier.padding(top=20.dp)
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier) {
         Text(error, modifier = topPadding)
-        Button(onClick = {
-            responseVM.reloadShows()
-            responseVM.setSearch("")
-        },modifier=topPadding) {
-            Text("Спробуйте щераз")
+        if (responseVM!=null){
+            Button(onClick = {
+                responseVM?.reloadShows()
+                responseVM?.setSearch("")
+            },modifier=topPadding) {
+                Text("Спробуйте щераз")
+            }
         }
     }
 }

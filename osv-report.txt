@@ -1,0 +1,14 @@
+
+Total 5 packages affected by 6 known vulnerabilities (1 Critical, 2 High, 3 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+6 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+--------------------------------------+------------+---------------+---------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE                              | VERSION    | FIXED VERSION | SOURCE              |
++-------------------------------------+------+-----------+--------------------------------------+------------+---------------+---------------------+
+| https://osv.dev/GHSA-xxph-c9ww-hj94 | 8.2  | Maven     | com.google.guava:guava               | 33.4.0-jre | 33.7.2        | app/gradle.lockfile |
+| https://osv.dev/GHSA-j288-q9x7-2f5v | 6.5  | Maven     | org.apache.commons:commons-lang3     | 3.16.0     | 3.18.0        | app/gradle.lockfile |
+| https://osv.dev/GHSA-7r82-7xv7-xcpj | 5.3  | Maven     | org.apache.httpcomponents:httpclient | 4.5.6      | 4.5.13        | app/gradle.lockfile |
+| https://osv.dev/GHSA-wg6q-6289-32hp | 6.3  | Maven     | org.bouncycastle:bcpkix-jdk18on      | 1.80.2     | 1.84          | app/gradle.lockfile |
+| https://osv.dev/GHSA-9pwp-9qqc-pr26 | 9.3  | Maven     | org.bouncycastle:bcprov-jdk18on      | 1.80.2     | 1.85          | app/gradle.lockfile |
+| https://osv.dev/GHSA-qp49-qgx5-5m26 | 8.7  | Maven     | org.bouncycastle:bcprov-jdk18on      | 1.80.2     | 1.85          | app/gradle.lockfile |
++-------------------------------------+------+-----------+--------------------------------------+------------+---------------+---------------------+

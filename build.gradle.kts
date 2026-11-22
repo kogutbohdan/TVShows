@@ -2,5 +2,12 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
-    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.20" apply false
+    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.22" apply false
+    id("io.github.ben-manes.versions") version "0.66.0"
+}
+
+allprojects {
+    dependencyLocking {
+        lockAllConfigurations()
+    }
 }
