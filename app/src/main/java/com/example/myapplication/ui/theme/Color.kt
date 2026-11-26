@@ -2,10 +2,18 @@ package com.example.myapplication.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+//Light theme
+val mainButtonAndCardsLightColor=Color(0xFFD2DFFF)
+val backgroundLightColor= Color(0xFFFFFFFF)
+val clickLightColor= Color(0xFFA9C1FF)
+val buttonOnCardsLight=Color(0xFFA5BAFF)
+val colorTextLight= Color(0xFF17364D)
+
+//Dark theme
+val mainButtonAndCardDarkColor= Color(0xFF316F9C)
+val backgroundDarkColor= Color(0xFF1F4D6F)
+val clickDarkColor=Color(0xFF3B83B7)
+val buttonOnCardsDark=Color(0xFF3A89C2)
+val colorTextDark= Color(0xFFFFFFFF)
+

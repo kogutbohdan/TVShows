@@ -15,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -28,15 +29,21 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.myapplication.view_models.CardsViewModel
+import androidx.compose.material3.TopAppBarDefaults
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WrapperComposable(children: @Composable (innerPadding: PaddingValues)->Unit, backbutton: Boolean=false,home: Boolean=true,navController: NavController,cardsVM: CardsViewModel= viewModel()){
-    Scaffold(modifier = Modifier.fillMaxSize().fillMaxHeight(),topBar={
+    Scaffold(modifier = Modifier.fillMaxSize().fillMaxHeight(),
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar={
         TopAppBar(
             title={
-                Text("TVShow")
+                AppText("TVShow", style= MaterialTheme.typography.headlineLarge)
             },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background,
+            ),
             navigationIcon = {
                 if (backbutton) {
                     IconButton(onClick = {
@@ -44,7 +51,8 @@ fun WrapperComposable(children: @Composable (innerPadding: PaddingValues)->Unit,
                     }) {
                         Icon(
                             imageVector = Icons.Default.ArrowBackIosNew,
-                            contentDescription = "Назад"
+                            contentDescription = "Назад",
+                            tint= MaterialTheme.colorScheme.tertiary
                         )
                     }
                 }
@@ -56,7 +64,8 @@ fun WrapperComposable(children: @Composable (innerPadding: PaddingValues)->Unit,
                     }) {
                         Icon(
                             imageVector = Icons.Default.Search,
-                            contentDescription = "Пошук"
+                            contentDescription = "Пошук",
+                            tint= MaterialTheme.colorScheme.tertiary
                         )
                     }
                 }

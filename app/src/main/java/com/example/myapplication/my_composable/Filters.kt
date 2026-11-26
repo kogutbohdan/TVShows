@@ -8,6 +8,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -43,11 +47,13 @@ fun Filters(modifier:Modifier=Modifier,vm: CardsViewModel = viewModel()){
 	        "Western",
 	)
 
-	Row(modifier=modifier.horizontalScroll(scroll),
-		horizontalArrangement=Arrangement.spacedBy(5.dp)){
+	Row(modifier=modifier.padding(start = 10.dp).horizontalScroll(scroll),
+		horizontalArrangement=Arrangement.spacedBy(10.dp)){
 		for(genre in genres){
-			Button(onClick={vm.setCardsState(filter = genre)}){
-				Text(genre)
+			Button(onClick={vm.setCardsState(filter = genre)},shape = RoundedCornerShape(8.dp),colors = ButtonDefaults.buttonColors(
+				containerColor = if(vm.cardsState.filter==genre) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.primary
+			)){
+				AppText(genre)
 			}
 		}
 	}

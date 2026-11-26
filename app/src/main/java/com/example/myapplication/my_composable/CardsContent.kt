@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -38,20 +39,20 @@ fun CardsContent(show: Show, modifier: Modifier= Modifier.padding(top=20.dp)){
                 .aspectRatio(2f/3f))
     }
 
-    Text(show.name, modifier=modifier,fontSize=30.sp,fontWeight=FontWeight.Bold)
+    AppText(show.name, modifier=modifier, style = MaterialTheme.typography.titleMedium)
 
     Row(modifier=modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-        Text("year ${show.premiered}")
-        Text("raiting ${show.rating.average}")
+        AppText("year ${show.premiered}")
+        AppText("raiting ${show.rating.average}")
     }
 
-    Text("status ${show.status}", modifier=modifier)
+    AppText("status ${show.status}", modifier=modifier)
 
     if (show.genres.size>0){
-        Column(modifier=modifier){
-            Text("Genres",fontSize=20.sp,fontWeight=FontWeight.Bold)
+        Column(modifier=modifier.padding(bottom=20.dp)){
+            AppText("Genres", style = MaterialTheme.typography.titleSmall)
             for (genre in show.genres){
-                Text(genre,modifier=Modifier.padding(top=10.dp))
+                AppText(genre,modifier=Modifier.padding(top=15.dp))
             }
         }
     }

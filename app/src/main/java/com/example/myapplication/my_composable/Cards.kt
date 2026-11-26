@@ -26,6 +26,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.example.myapplication.view_models.SelectedViewModel
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun Cards(
@@ -58,13 +61,24 @@ fun Cards(
 	Column(modifier=modifier,horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(16.dp)){
 		Filters(vm=vm)
 		if(vm.cardsState.search){
-			TextField(value=search,
+			TextField(value=search,placeholder = {
+					Text(
+						text = "Search...",
+						color = MaterialTheme.colorScheme.tertiary
+					)
+			    },
 				onValueChange = {
 					responseVM.setSearch(it)
 					vm.setCardsState(
 						isShowsNull = true
 					)
-				})
+				}, colors = TextFieldDefaults.colors(
+					focusedContainerColor = Color.Transparent,
+					unfocusedContainerColor = Color.Transparent,
+					focusedIndicatorColor = MaterialTheme.colorScheme.surface,
+					unfocusedIndicatorColor = MaterialTheme.colorScheme.tertiary,
+					cursorColor = MaterialTheme.colorScheme.surface
+				))
 		}
 		PullToRefreshBox(
 			isRefreshing=isRefreshing,
@@ -103,7 +117,7 @@ fun Cards(
 					}
 				}else{
 					item{
-						Text("Почекайте...")
+						AppText("Почекайте...")
 					}
 				}
 				//Card(Show(1,"","English","Move",Rating(28.0),arrayOf("1","2","3"),"running","2026"))
