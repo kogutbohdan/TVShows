@@ -61,24 +61,16 @@ fun Cards(
 	Column(modifier=modifier,horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(16.dp)){
 		Filters(vm=vm)
 		if(vm.cardsState.search){
-			TextField(value=search,placeholder = {
-					Text(
-						text = "Search...",
-						color = MaterialTheme.colorScheme.tertiary
-					)
-			    },
+			AppTextField(
+				value = search,
+				placeholder = "Search...",
 				onValueChange = {
 					responseVM.setSearch(it)
 					vm.setCardsState(
 						isShowsNull = true
 					)
-				}, colors = TextFieldDefaults.colors(
-					focusedContainerColor = Color.Transparent,
-					unfocusedContainerColor = Color.Transparent,
-					focusedIndicatorColor = MaterialTheme.colorScheme.surface,
-					unfocusedIndicatorColor = MaterialTheme.colorScheme.tertiary,
-					cursorColor = MaterialTheme.colorScheme.surface
-				))
+				}
+			)
 		}
 		PullToRefreshBox(
 			isRefreshing=isRefreshing,

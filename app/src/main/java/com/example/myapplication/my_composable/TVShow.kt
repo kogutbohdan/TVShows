@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.core.text.HtmlCompat
+import com.example.myapplication.my_packets.Comment
 import com.example.myapplication.my_packets.Show
 
 @Composable
@@ -25,5 +26,8 @@ fun TVShow(modifier:Modifier,show: Show){
             text=summary,
             modifier = Modifier.padding(20.dp),
         )
+
+        CommentElement(Comment(1,"I'm","sjfasldfjsgdfjg",isYour = true))
+        CommentElement(Comment(1,"I'm","sjfasldfjsgdfjg",isYour = true))
     }
 }

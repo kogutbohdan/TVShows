@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.myapplication.my_packets.RetrofitInstance
 import com.example.myapplication.view_models.CardsViewModel
 import com.example.myapplication.view_models.ResponseViewModel
 import com.example.myapplication.view_models.SelectedViewModel
@@ -42,6 +43,12 @@ fun ScreenControl(modifier: Modifier = Modifier, cardsVM: CardsViewModel=viewMod
         composable(route="settings") {
             WrapperComposable(children = {
                 Settings(modifier=Modifier.padding(it))
+            },navController=navController,home = false)
+        }
+
+        composable(route="auth") {
+            WrapperComposable(children = {
+                AccountControl(modifier= Modifier.padding(it))
             },navController=navController,home = false)
         }
         composable(route="show/{id}"){backStackEntry->

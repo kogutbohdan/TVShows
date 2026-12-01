@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.myapplication.my_packets.NavigateButton
 import androidx.compose.foundation.background
+import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.ui.graphics.Color
 
@@ -35,7 +36,8 @@ fun BottomBar(navController: NavController){
     val buttons=listOf<NavigateButton>(
         NavigateButton("cards",Icons.Default.Home,"Головна"),
         NavigateButton("settings",Icons.Default.Settings,"Налаштування"),
-        NavigateButton("favorites",Icons.Default.VideoLibrary,"Обрані")
+        NavigateButton("favorites",Icons.Default.VideoLibrary,"Обрані"),
+        NavigateButton("auth",Icons.Default.PersonAdd,"Вхід")
     )
     NavigationBar(
         containerColor= MaterialTheme.colorScheme.background,
