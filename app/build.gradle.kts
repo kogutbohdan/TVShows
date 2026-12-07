@@ -1,3 +1,12 @@
+import java.util.Properties
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("local.properties")
+
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(keystorePropertiesFile.inputStream())
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -8,6 +17,23 @@ android {
     namespace = "com.example.myapplication"
     compileSdk {
         version = release(37)
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file(
+                keystoreProperties.getProperty("RELEASE_STORE_FILE")
+            )
+            storePassword = keystoreProperties.getProperty(
+                "RELEASE_STORE_PASSWORD"
+            )
+            keyAlias = keystoreProperties.getProperty(
+                "RELEASE_KEY_ALIAS"
+            )
+            keyPassword = keystoreProperties.getProperty(
+                "RELEASE_KEY_PASSWORD"
+            )
+        }
     }
 
     defaultConfig {
@@ -22,9 +48,15 @@ android {
 
     buildTypes {
         release {
-            optimization {
-                enable = false
-            }
+            signingConfig = signingConfigs.getByName("release")
+
+            isMinifyEnabled = false
+            isShrinkResources = false
+
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
     compileOptions {

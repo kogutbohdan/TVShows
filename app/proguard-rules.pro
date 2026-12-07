@@ -1,0 +1,4 @@
+-keep class com.example.myapplication.my_packets.Show { *; }
+-keep class com.example.myapplication.my_packets.Rating { *; }
+-keep class com.example.myapplication.my_packets.Image { *; }
+-keep class com.example.myapplication.my_packets.ShowResponse { *; }

@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 local.properties
+tvshows-release.jks
+app/src/main/java/com/example/myapplication/my_packets/NetworkConfig.kt

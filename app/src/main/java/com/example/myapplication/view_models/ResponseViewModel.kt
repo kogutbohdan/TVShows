@@ -61,6 +61,8 @@ class ResponseViewModel: ViewModel() {
                     }
                     responseState = responseState.copy(response = shows, sorting = false)
                 }
+                Log.e("R8_TEST", "name=${responseState.response?.firstOrNull()?.name}")
+                Log.e("R8_TEST", "rating=${responseState.response?.firstOrNull()?.rating}")
             }catch(e: IOException){
                 Log.e("TVSHOWS", "ERROR", e)
                 responseState= responseState.copy(
